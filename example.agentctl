@@ -1,0 +1,25 @@
+# cronpipe-ctl config file
+# Format: schedule | gate | run | post-gate | finalise
+#
+# - schedule: simple interval (30s, 10m, 2h, 1d) or cron syntax (5 fields)
+# - gate:      optional — run script runs only if this exits 0, use "-" to skip
+# - run:       required — the script to run
+# - post-gate: optional — finalise runs only if this exits 0, use "-" to skip
+# - finalise:  optional — runs after the main script, use "-" to skip
+#
+# Script types resolved by extension:
+#   .js / .mjs / .cjs  → node
+#   .ps1               → powershell.exe (Windows) / pwsh (Linux/Mac)
+#   .sh                → bash
+
+# Run every 10 minutes, no gate, no finalise
+10m | ./scripts/script.js
+
+# Run every hour with a gate check and finalise (- skips the post-gate position)
+1h | ./scripts/gate.sh | ./scripts/script.js | - | ./scripts/finalise.js
+
+# Run at midnight daily using cron syntax, full pipeline
+0 0 * * * | ./scripts/gate.ps1 | ./scripts/script.ps1 | ./scripts/post-gate.ps1 | ./scripts/finalise.ps1
+
+# Minimal: just schedule and run script
+30m | ./scripts/script.js

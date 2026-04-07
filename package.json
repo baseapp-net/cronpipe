@@ -1,0 +1,23 @@
+{
+  "name": "cronpipe",
+  "version": "0.1.0",
+  "description": "Run agent scripts on a schedule with gate/finalise pipeline control",
+  "files": ["bin", "src"],
+  "bin": {
+    "cronpipe": "./bin/cronpipe.js",
+    "cronpipe-ctl": "./bin/cronpipe-ctl.js"
+  },
+  "scripts": {
+    "test": "node --test test/**/*.test.js",
+    "lint": "eslint src bin"
+  },
+  "keywords": ["agent", "cron", "scheduler", "automation"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "commander": "^12.0.0",
+    "node-cron": "^3.0.3"
+  }
+}
