@@ -1,7 +1,13 @@
 {
   "name": "cronpipe",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run agent scripts on a schedule with gate/finalise pipeline control",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/baseapp-net/cronpipe"
+  },
+  "homepage": "https://github.com/baseapp-net/cronpipe#readme",
+  "bugs": "https://github.com/baseapp-net/cronpipe/issues",
   "files": ["bin", "src"],
   "bin": {
     "cronpipe": "./bin/cronpipe.js",
